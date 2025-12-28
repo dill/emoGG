@@ -2,6 +2,8 @@
 #'
 #' Use emoji as you would \code{\link{geom_point}}.
 #'
+#' The \code{size} aesthetic controls the emoji width and height in millimetres.
+#'
 #' @author David L Miller
 #' @importFrom proto proto
 #' @importFrom grid rasterGrob grobTree
@@ -18,7 +20,7 @@
 #'
 #' # plot the data, but with emojis
 #' ggplot(iris, aes(Sepal.Length, Sepal.Width, color = Species)) +
-#'   geom_emoji(emoji="1f337")
+#'   geom_emoji(emoji="1f337", size = 12)
 #'
 #'}
 geom_emoji <- function(mapping = NULL, data = NULL, stat = "emoji",
@@ -63,8 +65,8 @@ emojisGrob <- function(coords){
                y             = y,
                image         = emoji,
                default.units = "native",
-               height        = size,
-               width         = size)
+               height        = unit(size, "mm"),
+               width         = unit(size, "mm"))
   }
   ff <- function(coords){
     raster_it(coords$x, coords$y, coords$size, coords$emoji)
